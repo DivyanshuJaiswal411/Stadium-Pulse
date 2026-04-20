@@ -3,15 +3,13 @@ param (
 )
 
 Write-Host "Deploying AI Engine..."
-gcloud builds submit ./services/ai-engine --tag gcr.io/$ProjectId/ai-engine
-gcloud run deploy ai-engine --image gcr.io/$ProjectId/ai-engine --region us-central1 --allow-unauthenticated
+gcloud run deploy ai-engine --source ./services/ai-engine --project $ProjectId --region us-central1 --allow-unauthenticated --port=8080
 
 Write-Host "Deploying API Gateway..."
-gcloud builds submit ./services/api-gateway --tag gcr.io/$ProjectId/api-gateway
-gcloud run deploy api-gateway --image gcr.io/$ProjectId/api-gateway --region us-central1 --allow-unauthenticated
+$AiEngineUrl = gcloud run services describe ai-engine --platform managed --region us-central1 --project $ProjectId --format "value(status.url)"
+gcloud run deploy api-gateway --source ./services/api-gateway --project $ProjectId --region us-central1 --allow-unauthenticated --set-env-vars="AI_ENGINE_URL=$AiEngineUrl"
 
 Write-Host "Deploying Notification Service..."
-gcloud builds submit ./services/notification --tag gcr.io/$ProjectId/notification
-gcloud run deploy notification --image gcr.io/$ProjectId/notification --region us-central1 --allow-unauthenticated
+gcloud run deploy notification --source ./services/notification --project $ProjectId --region us-central1 --allow-unauthenticated
 
 Write-Host "Deployment Complete!"

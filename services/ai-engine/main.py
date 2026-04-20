@@ -24,10 +24,10 @@ def health_check():
 
 @app.post("/predict_queue")
 def predict_queue(req: PredictQueueRequest):
-    \"\"\"
+    """
     Mock LSTM Queue Estimator
     Returns estimated queue time in minutes based on current occupancy and historical weights.
-    \"\"\"
+    """
     # Simulate a non-linear scaling of queue times based on occupancy
     base_time = max(0, int(req.current_occupancy * 0.05 + random.uniform(-2, 5)))
     predicted_wait_time = base_time if req.current_occupancy > 50 else max(1, base_time // 2)
@@ -40,10 +40,10 @@ def predict_queue(req: PredictQueueRequest):
 
 @app.get("/crowd_density")
 def check_crowd_density():
-    \"\"\"
+    """
     Mock Temporal CNN Crowd Predictor
     Returns heatmap coordinates and density levels for key stadium zones.
-    \"\"\"
+    """
     zones = ["gate_A", "gate_B", "concourse_1", "food_court_main", "bathroom_east", "merch_store_1"]
     densities = []
     
@@ -66,10 +66,10 @@ def check_crowd_density():
 
 @app.post("/optimal_route")
 def get_optimal_route(req: RouteRequest):
-    \"\"\"
+    """
     Mock RL Agent for routing
     Calculates path avoiding highly congested zones.
-    \"\"\"
+    """
     # Assuming simple ring topology
     all_zones = ["gate_A", "concourse_1", "food_court_main", "bathroom_east", "concourse_2", "gate_B"]
     
@@ -85,10 +85,10 @@ def get_optimal_route(req: RouteRequest):
 
 @app.get("/dynamic_incentives")
 def get_dynamic_incentives():
-    \"\"\"
+    """
     Dynamic Pricing & Incentive Engine
     Generates flash discounts for under-utilized zones to pull crowd away from congested areas.
-    \"\"\"
+    """
     stands = ["Food Court North", "Merch Stand East", "Bar 33", "VIP Lounge Beta"]
     incentives = []
     
