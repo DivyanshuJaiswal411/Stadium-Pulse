@@ -1,5 +1,5 @@
 param (
-    [string]$ProjectId = "stadiumpulse-hackathon-2026"
+    [string]$ProjectId = "stadiumpulse-493916"
 )
 
 Write-Host "Deploying AI Engine..."

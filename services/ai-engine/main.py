@@ -82,3 +82,33 @@ def get_optimal_route(req: RouteRequest):
         "estimated_time_mins": random.randint(3, 12),
         "reason": "Avoided gate_B due to heavy congestion."
     }
+
+@app.get("/dynamic_incentives")
+def get_dynamic_incentives():
+    \"\"\"
+    Dynamic Pricing & Incentive Engine
+    Generates flash discounts for under-utilized zones to pull crowd away from congested areas.
+    \"\"\"
+    stands = ["Food Court North", "Merch Stand East", "Bar 33", "VIP Lounge Beta"]
+    incentives = []
+    
+    for stand in stands:
+        # Simulate check against crowd density - lower density = higher discount
+        density = random.uniform(0.1, 0.9)
+        if density < 0.4:
+            discount = random.choice([15, 20, 25, 30])
+        elif density < 0.7:
+            discount = random.choice([5, 10])
+        else:
+            discount = 0
+            
+        if discount > 0:
+            incentives.append({
+                "stand_id": stand,
+                "current_density": round(density, 2),
+                "flash_discount_percent": discount,
+                "message": f"Flash Sale! {discount}% off at {stand} for the next 15 minutes."
+            })
+            
+    return {"timestamp": "now", "incentives": incentives}
+

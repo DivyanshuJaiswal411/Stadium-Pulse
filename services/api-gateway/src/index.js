@@ -32,11 +32,19 @@ const schema = `
     reason: String
   }
 
+  type Incentive {
+    stand_id: String
+    current_density: Float
+    flash_discount_percent: Int
+    message: String
+  }
+
   type Query {
     health: String
     crowdDensity: [ZoneDensity]
     predictQueue(zone_id: String!, current_occupancy: Int!): PredictionResult
     getOptimalRoute(start_zone: String!, end_zone: String!): RouteResult
+    getDynamicIncentives: [Incentive]
   }
 `;
 
@@ -74,6 +82,15 @@ const resolvers = {
         } catch (err) {
             app.log.error('Error getting optimal route:', err.message);
             return null;
+        }
+    },
+    getDynamicIncentives: async () => {
+        try {
+            const { data } = await axios.get(`${AI_ENGINE_URL}/dynamic_incentives`);
+            return data.incentives;
+        } catch (err) {
+            app.log.error('Error getting dynamic incentives:', err.message);
+            return [];
         }
     }
   }

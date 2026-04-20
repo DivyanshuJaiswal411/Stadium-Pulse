@@ -1,10 +1,11 @@
 # Initialize git
 git init
 git add .
-git commit -m "Initial commit: StadiumPulse SOTA MVP"
+git commit -m "feat: adding Dynamic Emergency/Incentive feature and prepping Cloud Run MVP"
 
-# Attempt to create GitHub repo using GitHub CLI and push (requires `gh auth login` first)
-Write-Host "Creating GitHub Repository 'StadiumPulse'..."
-gh repo create StadiumPulse --public --source=. --remote=origin --push
+Write-Host "Setting remote to existing repository..."
+git remote add origin https://github.com/DivyanshuJaiswal411/Stadium-Pulse.git
+git branch -M main
+git push -u origin main --force
 
 Write-Host "Code successfully pushed to GitHub."
